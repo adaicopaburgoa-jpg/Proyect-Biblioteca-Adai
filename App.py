@@ -68,8 +68,7 @@ def listado_de_prestamos():
 
 
 # GET /api/libros/
-@app.route('/api/libros/', methods = ['GET'])
-@jwt_required() # proteccion con jwt
+@app.route('/api/libros/', methods=['GET'])
 def listar_libros():
     cursor = mysql.connection.cursor()
     sql = "SELECT * FROM libros"
@@ -93,13 +92,8 @@ def listar_libro(id):
 
 # POST /api/libros   para registrar un libro
 @app.route('/api/libros', methods=['POST'])
-@jwt_required() # proteccion con jwt
 def registrar_libro():
-    rol = get_jwt()['rol']
-    if rol != 'admin':
-        return jsonify({"error": "No tiene permiso"}), 403
-
-    datos = request.get_json(silent=True)
+    datos = request.get_json(silent=True) or {}
     titulo = datos.get('titulo')
     autor = datos.get('autor')
     stock = datos.get('stock')
