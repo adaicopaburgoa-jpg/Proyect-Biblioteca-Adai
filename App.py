@@ -2,6 +2,8 @@ import os
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify, render_template
 from flask_mysqldb import MySQL
+from flask_jwt_extended import JWTManager, create_access_token, jwt_required, get_jwt_identity, get_jwt
+from werkzeug.security import check_password_hash
 
 load_dotenv(override=True)
 
@@ -13,14 +15,36 @@ app.config['MYSQL_USER']= os.environ['DB_USER']
 app.config['MYSQL_PASSWORD'] = os.environ['DB_PASSWORD']
 app.config['MYSQL_DB'] = os.environ['DB_NAME']
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
+app.config['JWT_SECRET_KEY'] = os.environ['JWT_SECRET_KEY']
 
 mysql = MySQL(app)
+jwt = JWTManager(app)
 
 @app.route('/')
 def inicio():
-    #return f"Conexion  BD biblioteca funcionando!!!!"
-    return jsonify({"mensaje":"API Biblioteca funcionando"})
+   return render_template("index.html")
 
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username = data['username']
+    password = data['password']
+
+    cursor = mysql.connection.cursor()
+    sql = "SELECT * FROM usuario WHERE username = %s"
+    cursor.execute(sql, (username,))
+    usuario = cursor.fetchone()
+    cursor.close()
+
+    if usuario and check_password_hash(usuario['password_hash'], password):
+        token = create_access_token(
+            identity=str(usuario['id_usuario']),
+            additional_claims={"rol": usuario['rol']}
+        )
+        return jsonify(access_token=token)
+
+    return jsonify({"error": "Credenciales incorrectas"}), 401
+   
 @app.route('/libros')
 def lista_de_libros():
     return render_template("lista_libros.html")
@@ -45,6 +69,7 @@ def listado_de_prestamos():
 
 # GET /api/libros/
 @app.route('/api/libros/', methods = ['GET'])
+@jwt_required() # proteccion con jwt
 def listar_libros():
     cursor = mysql.connection.cursor()
     sql = "SELECT * FROM libros"
@@ -68,20 +93,24 @@ def listar_libro(id):
 
 # POST /api/libros   para registrar un libro
 @app.route('/api/libros', methods=['POST'])
+@jwt_required() # proteccion con jwt
 def registrar_libro():
-    datos = request.get_json(silent=True)
+    rol = get_jwt()['rol']
+    if rol != 'admin':
+        return jsonify({"error": "No tiene permiso"}), 403
 
+    datos = request.get_json(silent=True)
     titulo = datos.get('titulo')
     autor = datos.get('autor')
     stock = datos.get('stock')
-    
+
     cursor = mysql.connection.cursor()
     sql = "INSERT INTO libros (titulo, autor, stock) VALUES (%s, %s, %s)"
     cursor.execute(sql, (titulo, autor, stock))
     mysql.connection.commit()
     cursor.close()
 
-    return jsonify({"mensaje":"Libro registrado"}),201
+    return jsonify({"mensaje": "Libro registrado"}), 201
 
 # PUT modificaar un libro con id
 # PUT /api/libros/<id>
@@ -199,6 +228,7 @@ def devolver_prestamos(id):
 @app.route('/biblioteca')
 def pagina_biblioteca():
     return render_template('prestamo.html')
+
 
 
 

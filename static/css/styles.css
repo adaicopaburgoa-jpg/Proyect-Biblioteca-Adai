@@ -1,0 +1,76 @@
+:root {
+    --morado: #6f42c1;
+    --morado-oscuro: #5931a3;
+    --morado-suave: #f3effb;
+}
+
+body {
+    background-color: #f6f4fa;
+    color: #261c36;
+}
+
+.navbar-morada {
+    background-color: var(--morado);
+}
+
+.btn-morado {
+    background-color: var(--morado);
+    border-color: var(--morado);
+    color: #fff;
+}
+
+.btn-morado:hover {
+    background-color: var(--morado-oscuro);
+    border-color: var(--morado-oscuro);
+    color: #fff;
+}
+
+.btn-outline-morado {
+    border-color: var(--morado);
+    color: var(--morado);
+}
+
+.btn-outline-morado:hover {
+    background-color: var(--morado);
+    color: #fff;
+}
+
+.texto-morado {
+    color: var(--morado);
+}
+
+.badge-morado {
+    background-color: var(--morado-suave);
+    color: var(--morado-oscuro);
+}
+.text-primary {
+    color: var(--morado) !important;
+}
+
+.btn-primary {
+    background-color: var(--morado) !important;
+    border-color: var(--morado) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--morado-oscuro) !important;
+    border-color: var(--morado-oscuro) !important;
+}
+
+.text-success,
+.text-warning {
+    color: var(--morado-oscuro) !important;
+}
+
+.btn-outline-success,
+.btn-outline-warning {
+    border-color: var(--morado) !important;
+    color: var(--morado) !important;
+}
+
+.btn-outline-success:hover,
+.btn-outline-warning:hover {
+    background-color: var(--morado) !important;
+    color: #fff !important;
+}

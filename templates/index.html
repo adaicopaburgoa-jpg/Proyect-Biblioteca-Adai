@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Bienvenido - Sistema de Biblioteca{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-3 shadow-sm border p-4 p-md-5 mb-4">
+    <span class="badge badge-morado rounded-pill px-3 py-2 mb-2">Biblioteca</span>
+    <h1 class="fw-bold text-primary mb-2">Bienvenido al Sistema de Biblioteca</h1>
+    <p class="text-muted fs-5 mb-4">
+        Administra el catálogo de libros, controla el stock y gestiona préstamos de forma sencilla.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('lista_de_libros') }}" class="btn btn-primary">
+            <i class="bi bi-journal-bookmark me-1"></i> Ver Catálogo
+        </a>
+        <a href="{{ url_for('pagina_biblioteca') }}" class="btn btn-outline-morado">
+            <i class="bi bi-arrow-left-right me-1"></i> Préstamos
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-semibold text-primary"><i class="bi bi-book me-2"></i>Libros</h5>
+                <p class="text-muted small mb-3">Consulta existencias y administra los títulos disponibles.</p>
+                <a href="{{ url_for('registro_de_libros') }}" class="btn btn-sm btn-outline-morado">Registrar libro</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-semibold text-primary"><i class="bi bi-search me-2"></i>Búsqueda</h5>
+                <p class="text-muted small mb-3">Encuentra libros por ID o revisa el catálogo completo.</p>
+                <a href="{{ url_for('buscar_libro') }}" class="btn btn-sm btn-outline-morado">Buscar libro</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="fw-semibold text-primary"><i class="bi bi-card-checklist me-2"></i>Préstamos</h5>
+                <p class="text-muted small mb-3">Registra nuevos préstamos y controla devoluciones.</p>
+                <a href="{{ url_for('pagina_biblioteca') }}" class="btn btn-sm btn-outline-morado">Ver préstamos</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
